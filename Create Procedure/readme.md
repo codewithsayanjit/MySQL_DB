@@ -45,6 +45,8 @@ CREATE PROCEDURE CreateUserTable()
 
 ```sql
 call CreateUserTable()//
+
+select * from users//
 ```
 
 ---
@@ -54,15 +56,18 @@ call CreateUserTable()//
 ```sql
 create procedure CountItems()
     begin
-    declare count int default 0;
+    declare count_no int default 0;
     select count(*) into count_no from users;
-    select count;
+    select count_no;
     end //
 ```
 
 ---
 
 # 7. Parameters (IN, OUT, INOUT)
+- IN → Used to send data into the procedure.
+- OUT → Used to return data from the procedure.
+- INOUT → Used to send data in and return the modified value from the same parameter.
 
 ## Example using IN Parameter
 

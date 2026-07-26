@@ -18,6 +18,9 @@ CREATE PROCEDURE CreateUserTable()
 
 call CreateUserTable()//    
 
+select * from users//
+
+
 
 // VARIABLES
 
@@ -25,8 +28,9 @@ create procedure CountItems()
     begin
     declare count_no int default 0;
     select count(*) into count_no from users;
-    select count;
+    select count_no;
     end //
+
 
 
 // PARAMETERS(IN,OUT,INOUT)    
@@ -41,7 +45,12 @@ create procedure SelectByLast(IN l_name varchar(255))
 call SelectByLast('Jana')//
 
 
-// EXAMPLE USING IN,OUT
+IN → Used to send data into the procedure.
+OUT → Used to return data from the procedure.
+INOUT → Used to send data in and return the modified value from the same parameter.
+
+
+// EXAMPLE USING IN AND OUT
 
 create procedure CountByLast(IN l_name varchar(255),OUT count_l int )
     begin
@@ -52,7 +61,9 @@ create procedure CountByLast(IN l_name varchar(255),OUT count_l int )
 
 call CountByLast('Jana',@CountLast)//
 
+//Display OUTPUT
 select @CountLast//
+
 
 
 // Show Stored Procedures
