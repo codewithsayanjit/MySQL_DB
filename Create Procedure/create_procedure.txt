@@ -1,0 +1,60 @@
+// CREATING STORED PROCEDURE 
+
+CREATE PROCEDURE CreateUserTable()
+    begin
+    create table if not exists users(
+    user_id int auto_increment primary key,
+    first_name varchar(255),
+    last_name varchar(255),
+    city varchar(255)
+    );
+    insert into users(first_name,last_name,city) values('Sayanjit','Jana','Nandakumar');
+    insert into users(first_name,last_name,city) values('Dipayan','Pradhan','Contai');
+    select * from users;
+    end //
+
+
+// CALL STORED PROCEDURE
+
+call CreateUserTable()//    
+
+
+// VARIABLES
+
+create procedure CountItems()
+    begin
+    declare count_no int default 0;
+    select count(*) into count_no from users;
+    select count;
+    end //
+
+
+// PARAMETERS(IN,OUT,INOUT)    
+
+create procedure SelectByLast(IN l_name varchar(255))
+    begin
+    select * from users where last_name=l_name;
+    end//
+
+// CALL PROCEDURE
+
+call SelectByLast('Jana')//
+
+
+// EXAMPLE USING IN,OUT
+
+create procedure CountByLast(IN l_name varchar(255),OUT count_l int )
+    begin
+    select count(*) into count_l from users where last_name=l_name;
+    end//
+
+// CALL PROCEDURE
+
+call CountByLast('Jana',@CountLast)//
+
+select @CountLast//
+
+
+// Show Stored Procedures
+
+show procedure status where db='learn';

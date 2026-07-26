@@ -142,7 +142,7 @@ SELECT UCASE("code with sayanjit");
 -- SUBSTRING
 SELECT SUBSTRING("CODE WITH SAYANJIT",1,6);     -- * INDEX IS START FROM 1.
 
--- TRIM(REMOVES LEADING AND TRAILING SPACES)
+-- ? TRIM(REMOVES LEADING AND TRAILING SPACES)
 SELECT TRIM("       CODE WITH SAYANJIT      ");
 
 -- REVERSE
@@ -172,11 +172,6 @@ SELECT IFNULL(NULL,"SAYANJIT");     -- IF NULL THEN TEST ELSE VALUE ITSELF
 
 -- IN OPERATOR 
 SELECT * FROM [TABLENAME] WHERE ID IN(values); 
-
-
-
-
-
 
 --*  MIN
 SELECT MIN([COLNAME]) FROM [TABLENAME];
@@ -251,3 +246,19 @@ SELECT VERSION();
 
 -- USER
 SELECT USER();
+
+
+
+--  THREE TABLE JOIN
+SELECT S.NAME,S.CITY,S.FEES,L.LID,L.MODEL,L.PRICE,Q.QID,Q.PASS_YEAR,Q.NAME,Q.ABOUT FROM STUDENTS S INNER JOIN LAPTOPS L ON S.ID=L.SID INNER JOIN QUALIFICATIONS Q ON S.ID=Q.SID;
+
+
++-----------------+---------+------+-------+------------+--------+-----+-----------+------------------+------------------------+
+| NAME            | CITY    | FEES | LID   | MODEL      | PRICE  | QID | PASS_YEAR | NAME             | ABOUT                  |
++-----------------+---------+------+-------+------------+--------+-----+-----------+------------------+------------------------+
+| Sayanjit Jana   | Kolkata | 3000 | 23523 | DELL 45416 |  65000 |   2 | 2025      | B TECH CSE       | FROM ADAMAS UNIVERSITY |
+| Dipayan Pradhan | Kolkata | 5000 | 23423 | DELL 45415 |  55000 |   3 | 2025      | B TECH EE        | FROM ADAMAS            |
+| Rohit Bera      | Delhi   | 6000 |  2353 | HP 45416   |  45000 |   1 | 2019      | B TECH           | FROM IIT               |
+| Virat Kohli     | London  | 7000 | 23533 | HP VICTUS  | 100000 |   4 | 2025      | B TECH CSE AI ML | FROM SRM UNIVERSITY    |
+| Rohit Sharma    | Mumbai  | 8000 | 22000 | HP OMEN    |  90000 |   5 | 2025      | B TECH ECE       | FROM ADAMAS            |
++-----------------+---------+------+-------+------------+--------+-----+-----------+------------------+------------------------+
